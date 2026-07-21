@@ -1,0 +1,9 @@
+beautifulsoup4==4.12.3
+chromadb==0.5.23
+fastembed==0.5.1
+openai>=1.30
+streamlit==1.39.0
+pyvis==0.3.2
+plotly==5.24.1
+pandas==2.2.3
+requests==2.32.3

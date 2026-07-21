@@ -1,0 +1,67 @@
+DATA-DEX - GETTING STARTED
+==========================
+Your Data Index. Taking your data back from the man,
+to make it work for YOU... man.
+
+What this is
+------------
+A 100% local, private tool that turns your own Facebook and Instagram
+message history into a searchable archive and analyzes it with a local AI.
+Nothing you load is ever uploaded anywhere. It all stays on your computer.
+
+What you need
+-------------
+1. Windows 10/11. You do NOT need Python installed - the first run sets up
+   its own private copy automatically (needs internet that one time).
+2. A local AI model runner (either one, both free):
+     - LM Studio  -> https://lmstudio.ai   (recommended, has a UI)
+     - Ollama     -> https://ollama.com     (command line)
+   The setup wizard recommends a model that fits your computer and can
+   download it for you.
+3. Your own message export from Facebook and/or Instagram:
+     - In the app/site: Settings -> "Download your information"
+     - Choose FORMAT = HTML, and include "Messages"
+     - When it is ready, download and UNZIP it.
+
+How to run
+----------
+1. Double-click  run.bat
+2. The first run (needs internet once):
+     - downloads a private, self-contained Python into this folder,
+     - installs the app's dependencies (small - no PyTorch),
+     - launches a guided setup wizard in the black window,
+     - checks your hardware and helps you get a model,
+     - asks for your name (so it knows which messages are yours),
+     - asks you to drop your unzipped export folder(s) into the
+       "exports" folder that it creates next to run.bat.
+3. It then builds your private archive and opens the app in your browser
+   at http://127.0.0.1:8501
+
+Everyday use
+------------
+- Start your local model server (LM Studio: Start Server; or `ollama run`).
+- Double-click run.bat. If already set up, it goes straight to the app.
+
+Your data
+---------
+- Everything lives in this folder:
+    conversation_archive.db      (your messages, searchable)
+    conversation_chroma/         (semantic index)
+    config.json                  (your settings)
+- To reset completely, delete those three items and run.bat again.
+- For strong protection, keep this folder on an encrypted drive
+  (Windows BitLocker or VeraCrypt). SQLite itself is not encrypted.
+
+The app pages
+-------------
+- Evidence Chat   : ask questions; answers cite exact message IDs
+- Messages        : exact full-text search + full thread viewer
+- People          : who you talk to most (spam excluded)
+- Spam Review     : keep/exclude group rooms; nothing is deleted
+- Evidence Map    : visual graph of people/events/topics/patterns
+- Reflection Lab  : evidence-based, non-diagnostic self-reflection
+- Timeline        : how your messaging changed over the years
+
+Note: this tool surfaces patterns and testable hypotheses. It does not
+diagnose you and cannot read anyone's mind. Treat its suggestions as
+starting points for your own reflection.

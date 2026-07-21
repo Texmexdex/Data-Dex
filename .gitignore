@@ -1,0 +1,16 @@
+# Private data and generated artifacts - never commit these.
+config.json
+conversation_archive.db
+conversation_archive.db-wal
+conversation_archive.db-shm
+conversation_archive.building.db
+conversation_chroma/
+conversation_chroma.building/
+exports/
+models/
+python/
+.cache/
+.deps_installed
+__pycache__/
+*.pyc
+hf_cache/
