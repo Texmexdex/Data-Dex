@@ -40,8 +40,12 @@ def load_config() -> dict:
     if CONFIG_PATH.exists():
         try:
             data.update(json.loads(CONFIG_PATH.read_text(encoding="utf-8")))
-        except (json.JSONDecodeError, OSError):
-            pass
+        except (json.JSONDecodeError, OSError) as e:
+            # Quietly using defaults would forget the owner names and export
+            # folder (and could send setup back to square one), so stop here.
+            raise RuntimeError(
+                f"{CONFIG_PATH} could not be read: {e}. Fix the file (it must be valid JSON), "
+                f"or delete it and run run.bat again to redo setup.") from e
     return data
 
 

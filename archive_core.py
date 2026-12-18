@@ -146,11 +146,22 @@ def get_model_id(client=None):
     return models.data[0].id if models.data else "local-model"
 
 
+_LM_ERROR = ""
+
+
+def lm_error():
+    """Why the last lm_online() check failed ("" if it succeeded)."""
+    return _LM_ERROR
+
+
 def lm_online():
+    global _LM_ERROR
     try:
         get_model_id(get_lm_client())
+        _LM_ERROR = ""
         return True
-    except Exception:
+    except Exception as e:
+        _LM_ERROR = f"{type(e).__name__}: {e}"
         return False
 
 

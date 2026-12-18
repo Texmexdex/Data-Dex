@@ -12,7 +12,7 @@ import streamlit as st
 from config import DB_PATH, load_config
 from archive_core import (
     archive_stats, connect, get_lm_client, get_model_id, hybrid_retrieve,
-    llm_base_url, lm_online, monthly_activity, participant_options, person_stats,
+    llm_base_url, lm_error, lm_online, monthly_activity, participant_options, person_stats,
     search_messages, set_thread_excluded, thread_label_rows, thread_message_count,
     thread_messages, yearly_language_stats,
 )
@@ -95,7 +95,8 @@ with st.sidebar:
          "🕸️ Evidence Map", "🪞 Reflection Lab", "📈 Timeline"])
     st.divider()
     online = lm_online()
-    st.success("Local model: online") if online else st.error(f"Local model offline at {llm_base_url()}")
+    st.success("Local model: online") if online else st.error(
+        f"Local model offline at {llm_base_url()} ({lm_error()}). Start LM Studio's local server and load a model.")
     st.caption("100% local · Facebook + Instagram · evidence-linked")
 
 stats = archive_stats() if DB_PATH.exists() else None

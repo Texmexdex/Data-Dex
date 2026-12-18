@@ -23,6 +23,7 @@ MESSAGE_AREAS = {
     "message_requests",
 }
 DATE_FORMATS = ("%b %d, %Y %I:%M:%S %p", "%b %d, %Y %I:%M %p")
+UNPARSED_TIMESTAMPS = {"count": 0, "examples": []}   # reported at the end of a build
 SPACE_RE = re.compile(r"\s+")
 
 
@@ -85,7 +86,8 @@ def current_database_matches(manifest: str) -> bool:
         with sqlite3.connect(DB_PATH) as conn:
             values = dict(conn.execute("SELECT key, value FROM archive_meta"))
         return values.get("parser_version") == PARSER_VERSION and values.get("source_manifest") == manifest
-    except sqlite3.Error:
+    except sqlite3.Error as e:
+        print(f"Existing archive database {DB_PATH} could not be read ({e}); rebuilding it.")
         return False
 
 
@@ -96,6 +98,12 @@ def parse_timestamp(raw: str) -> str | None:
             return datetime.strptime(cleaned, fmt).isoformat(sep=" ")
         except ValueError:
             continue
+    if cleaned:
+        # No known format matched: the message will have no date. Count it so
+        # the build summary says so instead of dropping it from the timeline quietly.
+        UNPARSED_TIMESTAMPS["count"] += 1
+        if len(UNPARSED_TIMESTAMPS["examples"]) < 3:
+            UNPARSED_TIMESTAMPS["examples"].append(cleaned)
     return None
 
 
@@ -396,6 +404,10 @@ def build_archive(files, manifest, owners):
         DB_PATH.unlink()
     TEMP_DB.replace(DB_PATH)
     print(f"\nArchive ready: {inserted:,} unique messages; {duplicates:,} duplicate occurrences; {failures} failed files.")
+    if UNPARSED_TIMESTAMPS["count"]:
+        print(f"WARNING: {UNPARSED_TIMESTAMPS['count']:,} message timestamps matched no known date format, so those "
+              f"messages have no date (missing from Timeline/date stats). Examples: {UNPARSED_TIMESTAMPS['examples']}. "
+              f"Add the format to DATE_FORMATS in ingest.py.")
 
 
 def main():
